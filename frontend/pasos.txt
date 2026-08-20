@@ -1,0 +1,21 @@
+1. Definir el Esquema (Schema)
+El primer paso es diseñar la estructura exacta de las tablas donde registrarás tus sesiones para llegar a punto al desafío gravel de 170 km del próximo año.
+- Tabla de Entrenamientos: Para guardar la fecha, distancia total, tiempo y desnivel de cada salida.
+- Tabla de Equipamiento: Útil para asociar con qué equipo (como el ciclocomputador o sensores específicos) realizaste la ruta.
+- Tabla de Métricas: Un espacio para registrar pulsaciones, cadencia y tus sensaciones físicas post-entrenamiento.
+
+2. Construir las Funciones CRUD
+Antes de armar los componentes visuales, crea un archivo dedicado (por ejemplo, src/db/queries.ts) para centralizar la comunicación con la base de datos.
+- Crear: Una función genérica que reciba los datos de un nuevo entrenamiento y los guarde en la tabla.
+- Leer: Consultas rápidas para obtener tu historial de la semana o calcular la sumatoria total de kilómetros.
+- Actualizar/Borrar: Herramientas para corregir errores si alguna vez ingresas un dato manual incorrecto.
+
+3. Crear la Interfaz (UI) Base
+Una vez que las funciones de base de datos estén sólidas, puedes empezar a reemplazar tu pantalla verde de éxito por pantallas reales en React Native.
+- Formulario de Ingreso: Una vista simple con campos de texto para anotar rápidamente los detalles de tu ruta al terminar de pedalear.
+- Lista de Historial: Un componente (como FlatList) que consulte la base de datos local y muestre tus salidas más recientes.
+- Dashboard Resumen: Una pantalla principal que muestre visualmente tu progreso acumulado de la semana.
+
+4. Pruebas de Persistencia
+- Simulación: Guarda un entrenamiento real desde tu nuevo formulario.
+- Estrés: Cierra la aplicación por completo, bórrala de la memoria del teléfono y vuelve a abrirla para confirmar que los datos siguen ahí.

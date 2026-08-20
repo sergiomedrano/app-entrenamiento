@@ -1,19 +1,28 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, real } from 'drizzle-orm/sqlite-core';
 
-export const routines = sqliteTable("routines", {
-  // En SQLite los UUID se guardan como texto
-  id: text("id").primaryKey(),
-  
-  name: text("name").notNull(),
-  notes: text("notes"),
-  
-  // Las fechas también las guardaremos como texto (formato ISO) por simplicidad
-  createdAt: text("created_at").notNull(),
-  updatedAt: text("updated_at").notNull(),
-  deletedAt: text("deleted_at"),
+// 1. TABLA PRINCIPAL: Las rutinas (ej: "Día de Pecho y Tríceps")
+export const rutinas = sqliteTable('rutinas', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  nombre: text('nombre').notNull(),
+  dia_semana: integer('dia_semana'), // 0 = Lunes, 1 = Martes, etc. (para la repetición semanal)
+  creado_en: integer('creado_en', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+});
 
-  // --- EL SECRETO DEL OFFLINE-FIRST ---
-  // Este campo es exclusivo de tu celular. Si es 'true' (1), significa que esta
-  // rutina se creó o editó sin internet y necesitamos enviarla al servidor.
-  isDirty: integer("is_dirty", { mode: "boolean" }).default(true).notNull(),
+// 2. TABLA SECUNDARIA: Los ejercicios dentro de una rutina
+export const ejercicios = sqliteTable('ejercicios', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  rutina_id: integer('rutina_id').notNull().references(() => rutinas.id, { onDelete: 'cascade' }),
+  nombre: text('nombre').notNull(),
+  bloque: text('bloque', { enum: ['Preparación', 'Fuerza'] }).notNull(), // <-- Tu campo simple
+  orden: integer('orden').notNull(), // Para saber qué ejercicio va primero
+});
+
+// 3. TABLA DE DETALLE: Las series de cada ejercicio
+export const series = sqliteTable('series', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  ejercicio_id: integer('ejercicio_id').notNull().references(() => ejercicios.id, { onDelete: 'cascade' }),
+  numero_serie: integer('numero_serie').notNull(), // Serie 1, Serie 2, etc.
+  repeticiones: integer('repeticiones').notNull(),
+  peso: real('peso').notNull(), // Usamos 'real' por si usas mancuernas de 12.5 kg, por ejemplo
+  completada: integer('completada', { mode: 'boolean' }).default(false), // Útil para ir marcando el progreso en vivo
 });

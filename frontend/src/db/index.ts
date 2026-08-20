@@ -4,7 +4,7 @@ import * as schema from "./schema";
 
 // Expo creará este archivo 'entrenamiento.db' en el almacenamiento interno de tu app.
 // Nadie más puede acceder a él, tus datos están seguros localmente.
-const expoDb = openDatabaseSync("entrenamiento.db");
+const expoDb = openDatabaseSync('gimnasio.db');
 
 // Conectamos Drizzle a nuestra base de datos SQLite
-export const db = drizzle(expoDb, { schema });
+export const db = drizzle(expoDb);

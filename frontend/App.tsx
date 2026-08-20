@@ -1,6 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ActivityIndicator } from 'react-native';
+import { View, Text, ActivityIndicator } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+// 1. EL PARCHE (Se mantiene invicto)
 declare const global: any;
 if (typeof global.DOMException === 'undefined') {
   global.DOMException = class DOMException extends Error {
@@ -11,57 +14,41 @@ if (typeof global.DOMException === 'undefined') {
   };
 }
 
+// 2. BASE DE DATOS
 const { useMigrations } = require('drizzle-orm/expo-sqlite/migrator');
 const { db } = require('./src/db');
-const migrationsModule = require('./drizzle/migrations');
+const migrationsModule = require('./drizzle/migrations/migrations');
 const migrations = migrationsModule.default || migrationsModule;
+
+// 3. IMPORTAMOS LAS PANTALLAS
+import HomeScreen from './src/screens/HomeScreen';
+import TrainingScreen from './src/screens/TrainingScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   const { success, error } = useMigrations(db, migrations);
 
-  if (error) {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.errorText}>Error al cargar la base de datos:</Text>
-        <Text>{error.message}</Text>
-      </View>
-    );
-  }
+  // Pantallas de carga y error de base de datos
+  if (error) return <View style={{flex: 1, justifyContent: 'center', padding: 20}}><Text style={{color: 'red'}}>Error BD: {error.message}</Text></View>;
+  if (!success) return <View style={{flex: 1, justifyContent: 'center'}}><ActivityIndicator size="large" /><Text style={{textAlign: 'center'}}>Iniciando sistema...</Text></View>;
 
-  if (!success) {
-    return (
-      <View style={styles.container}>
-        <ActivityIndicator size="large" color="#0000ff" />
-        <Text style={{ marginTop: 10 }}>Preparando base de datos...</Text>
-      </View>
-    );
-  }
-
+  // Si la BD cargó, mostramos la aplicación
   return (
-    <View style={styles.container}>
-      <Text style={styles.successText}>¡Base de datos local lista! 🏋️‍♂️</Text>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Inicio">
+        <Stack.Screen 
+          name="Inicio" 
+          component={HomeScreen} 
+          options={{ title: 'Mi Gimnasio' }} // Título en la barra superior
+        />
+        <Stack.Screen 
+          name="Entrenamiento" 
+          component={TrainingScreen} 
+          options={{ title: 'Entrenando', headerShown: false }} // Ocultamos la barra para más espacio
+        />
+      </Stack.Navigator>
       <StatusBar style="auto" />
-    </View>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  successText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: 'green',
-  },
-  errorText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: 'red',
-    marginBottom: 10,
-  }
-});
