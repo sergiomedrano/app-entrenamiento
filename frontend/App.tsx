@@ -23,6 +23,7 @@ const migrations = migrationsModule.default || migrationsModule;
 // 3. IMPORTAMOS LAS PANTALLAS
 import HomeScreen from './src/screens/HomeScreen';
 import TrainingScreen from './src/screens/TrainingScreen';
+import DashboardScreen from './src/screens/DashboardScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -37,16 +38,9 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Inicio">
-        <Stack.Screen 
-          name="Inicio" 
-          component={HomeScreen} 
-          options={{ title: 'Mi Gimnasio' }} // Título en la barra superior
-        />
-        <Stack.Screen 
-          name="Entrenamiento" 
-          component={TrainingScreen} 
-          options={{ title: 'Entrenando', headerShown: false }} // Ocultamos la barra para más espacio
-        />
+        <Stack.Screen name="Inicio" component={HomeScreen} options={{ title: 'Mi Gimnasio' }} />
+        <Stack.Screen name="Entrenamiento" component={TrainingScreen} options={{ title: 'Entrenando', headerShown: false }} />
+        <Stack.Screen name="Dashboard" component={DashboardScreen} options={{ title: 'Dashboard de Progreso' }} />
       </Stack.Navigator>
       <StatusBar style="auto" />
     </NavigationContainer>

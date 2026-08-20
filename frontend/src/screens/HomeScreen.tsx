@@ -6,7 +6,6 @@ const { obtenerRutinas } = require('../db/queries');
 export default function HomeScreen({ navigation }: any) {
   const [rutinas, setRutinas] = useState<any[]>([]);
 
-  // Cargamos las rutinas apenas se abre la pantalla
   useEffect(() => {
     const cargarDatos = async () => {
       const datos = await obtenerRutinas();
@@ -17,6 +16,15 @@ export default function HomeScreen({ navigation }: any) {
 
   return (
     <View style={styles.container}>
+      {/* Botón superior para ver el Dashboard */}
+      <View style={{ marginBottom: 15 }}>
+        <Button 
+          title="Ver mi Progreso (Dashboard) 📈" 
+          color="#28a745" 
+          onPress={() => navigation.navigate('Dashboard')} 
+        />
+      </View>
+
       <Text style={styles.title}>Mis Rutinas 🏋️‍♂️</Text>
       
       <FlatList 
@@ -39,7 +47,7 @@ export default function HomeScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, backgroundColor: '#f5f5f5' },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, marginTop: 20 },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, marginTop: 10 },
   card: { backgroundColor: 'white', padding: 15, borderRadius: 10, marginBottom: 15, elevation: 3 },
-  cardTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: '#333' } // <-- ¡Aquí está el estilo que faltaba!
+  cardTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10, color: '#333' }
 });

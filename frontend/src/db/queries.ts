@@ -64,3 +64,24 @@ export const actualizarEstadoSerie = async (serieId: number, estadoActual: boole
     .set({ completada: !estadoActual }) // Cambiamos al valor contrario (true <-> false)
     .where(eq(series.id, serieId));
 };
+
+// Función para obtener un resumen de métricas de las series completadas
+export const obtenerMetricasEntrenamiento = async () => {
+  // Obtenemos todas las series que estén marcadas como completadas
+  const seriesCompletadas = await db.select().from(series).where(eq(series.completada, true));
+
+  let volumenTotalKg = 0;
+  let totalRepeticiones = 0;
+  let totalSeriesRealizadas = seriesCompletadas.length;
+
+  seriesCompletadas.forEach((serie) => {
+    volumenTotalKg += serie.peso * serie.repeticiones;
+    totalRepeticiones += serie.repeticiones;
+  });
+
+  return {
+    volumenTotalKg,
+    totalRepeticiones,
+    totalSeriesRealizadas,
+  };
+};
