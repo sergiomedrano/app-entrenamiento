@@ -26,3 +26,10 @@ export const series = sqliteTable('series', {
   peso: real('peso').notNull(), // Usamos 'real' por si usas mancuernas de 12.5 kg, por ejemplo
   completada: integer('completada', { mode: 'boolean' }).default(false), // Útil para ir marcando el progreso en vivo
 });
+
+// 4. TABLA DE CATÁLOGO: Tu "Mantenedor" de ejercicios
+export const catalogoEjercicios = sqliteTable('catalogo_ejercicios', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  nombre: text('nombre').notNull().unique(), // 'unique' evita que agregues el mismo ejercicio dos veces
+  bloque_predeterminado: text('bloque_predeterminado', { enum: ['Preparación', 'Fuerza'] }).notNull(),
+});
